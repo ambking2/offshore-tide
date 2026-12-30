@@ -18,6 +18,23 @@ Open [`offshore-tide.html`](offshore-tide.html) in a current version of Chrome, 
 - **Playback**: timeline scrubbing, play/pause, 0.5× / 1× / 1.5× / 2× speed, replay, fullscreen, and click/tap the water to make a splash.
 - **Keyboard shortcuts**: `1`–`5` cameras, `Space` play/pause, `R` reset camera, `H` hide/show UI, `F` fullscreen, `Esc` show UI.
 
+## Hosting on Cloudflare
+
+It is a fully static, single-file site, so it runs on **Cloudflare Pages** or **Workers Static Assets** with no server runtime, build step, or environment variables. `index.html` at the repository root redirects to `offshore-tide.html`, so the site works at `/` directly.
+
+**Cloudflare Pages (Git integration)**
+1. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Select `ambking2/offshore-tide`, branch `main`.
+3. Framework preset: **None**; build command: leave empty; build output directory: `/`.
+4. Save and deploy. Every push to `main` redeploys automatically.
+
+**Wrangler (direct upload / Workers Static Assets)**
+```bash
+npx wrangler pages deploy . --project-name=offshore-tide --branch=main
+```
+
+Cloudflare only serves the HTML; WebGL2, shadows, bloom, particles, and WebAudio all run client-side in the browser. Audio starts after the first user click (browser autoplay policy), and HTTPS is provided automatically by Cloudflare.
+
 ## Screenshots
 
 | Storm + swell | Daylight |
